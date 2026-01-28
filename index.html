@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lovely Pinkky - Company Profile</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: "Segoe UI", Arial, sans-serif;
+    }
+
+    :root {
+      --pink: #f9b6d2;
+      --pink-light: #ffeaf5;
+      --white: #ffffff;
+      --dark: #b3006e;
+    }
+
+    body {
+      background: var(--white);
+      color: var(--dark);
+      scroll-behavior: smooth;
+    }
+
+    .wrapper {
+      max-width: 1200px;
+      margin: 20px auto;
+      background: var(--white);
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+      display: flex;
+      flex-direction: column;
+    }
+
+    header {
+      background: var(--pink-light);
+      color: var(--dark);
+      padding: 20px;
+      text-align: center;
+      border-bottom: 2px solid var(--pink);
+    }
+
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      background: var(--pink);
+      padding: 10px;
+    }
+
+    nav a {
+      color: var(--white);
+      text-decoration: none;
+      font-weight: bold;
+      cursor: pointer;
+      padding: 8px 16px;
+      border-radius: 20px;
+      transition: background 0.2s, transform 0.2s;
+    }
+
+    nav a:hover {
+      background: var(--pink-light);
+      color: var(--dark);
+      transform: scale(1.05);
+    }
+
+    main {
+      padding: 20px;
+    }
+
+    section {
+      background: var(--pink-light);
+      border-radius: 15px;
+      padding: 40px 25px;
+      margin-bottom: 40px;
+      min-height: 90vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    h2 {
+      margin-bottom: 20px;
+      color: var(--dark);
+      text-align: center;
+    }
+
+    /* COVER */
+    .cover {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100%;
+      gap: 20px;
+      text-align: center;
+    }
+
+    .logo-preview {
+      width: 160px;
+      height: 160px;
+      border-radius: 50%;
+      background: var(--white);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      border: 4px dashed var(--pink);
+    }
+
+    .logo-preview img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .cover-buttons {
+      display: flex;
+      gap: 15px;
+      margin-top: 10px;
+    }
+
+    .cute-btn {
+      padding: 12px 25px;
+      border-radius: 25px;
+      border: none;
+      background: var(--pink);
+      color: var(--white);
+      font-weight: bold;
+      cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+
+    .cute-btn:hover {
+      transform: translateY(-3px) scale(1.05);
+      box-shadow: 0 8px 15px rgba(0,0,0,0.15);
+    }
+
+    /* BOX */
+    .box {
+      background: var(--white);
+      padding: 25px;
+      border-radius: 15px;
+      margin-bottom: 20px;
+      width: 100%;
+      max-width: 800px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    }
+
+    .box p, .box li {
+      line-height: 1.8;
+      text-align: center;
+    }
+
+    .box h3 {
+      margin-bottom: 10px;
+      color: var(--dark);
+      text-align: center;
+    }
+
+    /* PORTFOLIO */
+    .portfolio-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      width: 100%;
+      max-width: 900px;
+      margin-top: 20px;
+    }
+
+    .portfolio-item {
+      background: var(--white);
+      padding: 15px;
+      border-radius: 15px;
+      text-align: center;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    }
+
+    .portfolio-item img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+      border-radius: 10px;
+      margin-bottom: 10px;
+    }
+
+    .upload-note {
+      margin-bottom: 15px;
+      text-align: center;
+      font-style: italic;
+    }
+
+    /* INPUT */
+    .cute-input {
+      width: 100%;
+      padding: 10px 14px;
+      border-radius: 20px;
+      border: 2px solid var(--pink);
+      background: var(--pink-light);
+      color: var(--dark);
+      outline: none;
+      resize: none;
+      margin-top: 8px;
+    }
+
+    .cute-input:focus {
+      box-shadow: 0 0 0 3px rgba(249, 182, 210, 0.5);
+      transform: scale(1.02);
+    }
+
+    /* RATING */
+    .stars span {
+      font-size: 28px;
+      cursor: pointer;
+      color: #ddd;
+    }
+
+    footer {
+      background: var(--pink);
+      color: var(--white);
+      text-align: center;
+      padding: 15px;
+    }
+  </style>
+</head>
+<body>
+
+<div class="wrapper">
+  <header>
+    <h1>Lovely Pinkky</h1>
+    <p>Boneka Lucu & Manis Bernuansa Pink & Putih</p>
+  </header>
+
+  <nav>
+    <a href="#cover">Cover</a>
+    <a href="#about">About Us</a>
+    <a href="#portfolio">Portfolio</a>
+    <a href="#services">Bidang Usaha</a>
+    <a href="#contact">Contact</a>
+  </nav>
+
+  <main>
+    <!-- COVER -->
+    <section id="cover">
+      <div class="cover">
+        <div class="logo-preview" id="logoBox">
+          <span>Logo</span>
+        </div>
+        <input type="file" id="logoInput" accept="image/*" />
+
+        <h2>Lovely Pinkky</h2>
+        <p>Perusahaan Boneka Lucu Serba Pink & Putih</p>
+
+        <div class="cover-buttons">
+          <a href="#about"><button class="cute-btn">Tentang Kami</button></a>
+          <a href="#portfolio"><button class="cute-btn">Lihat Produk</button></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about">
+      <h2>About Us</h2>
+
+      <div class="box">
+        <h3>Visi</h3>
+        <p>
+          Menjadi perusahaan boneka terdepan yang menghadirkan kebahagiaan, kehangatan,
+          dan keceriaan melalui boneka-boneka lucu bernuansa pink dan putih yang berkualitas
+          dan penuh cinta untuk semua kalangan.
+        </p>
+      </div>
+
+      <div class="box">
+        <h3>Misi</h3>
+        <ul>
+          <li>Menciptakan boneka yang aman, nyaman, dan berkualitas tinggi dengan desain unik.</li>
+          <li>Memberikan pelayanan pelanggan yang ramah dan cepat.</li>
+          <li>Mengembangkan produk sesuai tren pasar.</li>
+          <li>Membangun merek yang identik dengan keceriaan dan cinta.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- PORTFOLIO -->
+    <section id="portfolio">
+      <h2>Portfolio Hasil Karya</h2>
+      <p class="upload-note">Maksimal 6 foto. Tampilan 1 baris berisi 3 foto.</p>
+
+      <div class="portfolio-grid" id="portfolioContainer"></div>
+      <input type="file" id="imageInput" accept="image/*" multiple />
+    </section>
+
+    <!-- SERVICES -->
+    <section id="services">
+      <h2>Bidang Usaha</h2>
+      <div class="box">
+        <ul>
+          <li>Produksi dan Penjualan Boneka Pink & Putih Custom</li>
+          <li>Boneka Hadiah Ulang Tahun & Wisuda</li>
+          <li>Paket Boneka untuk Event & Souvenir</li>
+          <li>Desain Boneka Karakter Sesuai Permintaan</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact">
+      <h2>Contact Us</h2>
+      <div class="box">
+        <p>Email: lovelypinkky@email.com</p>
+        <p>Instagram: @lovelypinkky</p>
+        <p>WhatsApp: 08xxxxxxxxxx</p>
+      </div>
+
+      <div class="box">
+        <h3>Review & Rating</h3>
+        <p>Beri rating untuk Lovely Pinkky:</p>
+        <div class="stars" id="stars">
+          <span data-value="1">★</span>
+          <span data-value="2">★</span>
+          <span data-value="3">★</span>
+          <span data-value="4">★</span>
+          <span data-value="5">★</span>
+        </div>
+        <p id="ratingText">Belum ada rating</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 Lovely Pinkky. All rights reserved.</p>
+  </footer>
+</div>
+
+<script>
+  // Logo upload
+  const logoInput = document.getElementById("logoInput");
+  const logoBox = document.getElementById("logoBox");
+
+  logoInput.addEventListener("change", function () {
+    const file = this.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = function (e) {
+      logoBox.innerHTML = `<img src="${e.target.result}" />`;
+    };
+    reader.readAsDataURL(file);
+  });
+
+  // Portfolio upload max 6 (2 baris x 3 kolom)
+  const imageInput = document.getElementById("imageInput");
+  const portfolioContainer = document.getElementById("portfolioContainer");
+  let photoCount = 0;
+
+  imageInput.addEventListener("change", function () {
+    const files = this.files;
+
+    for (let i = 0; i < files.length; i++) {
+      if (photoCount >= 6) {
+        alert("Maksimal 6 foto saja (2 baris x 3 foto).");
+        break;
+      }
+
+      const reader = new FileReader();
+      reader.onload = function (e) {
+        const div = document.createElement("div");
+        div.className = "portfolio-item";
+
+        div.innerHTML = `
+          <img src="${e.target.result}" />
+          <input type="text" placeholder="Nama Produk" class="cute-input" />
+          <textarea placeholder="Deskripsi Produk" class="cute-input"></textarea>
+        `;
+
+        portfolioContainer.appendChild(div);
+        photoCount++;
+      };
+
+      reader.readAsDataURL(files[i]);
+    }
+
+    this.value = "";
+  });
+
+  // Rating
+  const stars = document.querySelectorAll("#stars span");
+  const ratingText = document.getElementById("ratingText");
+
+  stars.forEach(star => {
+    star.addEventListener("click", function () {
+      const value = this.getAttribute("data-value");
+      stars.forEach(s => {
+        s.style.color = s.getAttribute("data-value") <= value
+          ? "#b3006e"
+          : "#ddd";
+      });
+      ratingText.textContent = `Rating Anda: ${value} / 5`;
+    });
+  });
+</script>
+
+</body>
+</html>
